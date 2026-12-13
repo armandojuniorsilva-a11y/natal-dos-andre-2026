@@ -1,0 +1,817 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <meta name="theme-color" content="#991B1B" />
+  <title>Natal dos André 2026 — Amigo Secreto</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #FDF8F3;
+      color: #1F2937;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .font-festive {
+      font-family: 'Playfair Display', serif;
+    }
+    /* Animação suave de entrada */
+    @keyframes popIn {
+      0% { opacity: 0; transform: scale(0.92) translateY(8px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    .animate-pop-in {
+      animation: popIn 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    /* Animação de tremor para PIN incorreto */
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      20%, 60% { transform: translateX(-8px); }
+      40%, 80% { transform: translateX(8px); }
+    }
+    .animate-shake {
+      animation: shake 0.35s ease-in-out;
+    }
+    /* Flocos de neve decorativos leves */
+    .snow-dot {
+      background-image: radial-gradient(rgba(255, 255, 255, 0.22) 1.5px, transparent 1.5px);
+      background-size: 24px 24px;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between selection:bg-red-200 selection:text-red-900">
+
+  <!-- Cabeçalho Natalino -->
+  <header class="bg-gradient-to-br from-red-800 via-red-700 to-red-900 text-white shadow-lg snow-dot relative overflow-hidden">
+    <div class="max-w-2xl mx-auto px-4 pt-7 pb-8 text-center relative z-10">
+      <div class="inline-flex items-center gap-2 bg-red-950/50 border border-amber-300/40 text-amber-200 text-xs sm:text-sm font-semibold px-3.5 py-1.5 rounded-full mb-3">
+        <span>🎄</span>
+        <span>Amigo Secreto da Família</span>
+        <span>🎄</span>
+      </div>
+      <h1 class="font-festive text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-tight text-white drop-shadow-sm">
+        Natal dos André 2026
+      </h1>
+
+      <!-- Cartão de Informações do Evento -->
+      <div class="mt-5 grid grid-cols-2 gap-3 max-w-md mx-auto">
+        <div class="bg-white/15 backdrop-blur-sm border border-white/25 rounded-2xl p-3 flex flex-col items-center justify-center">
+          <span class="text-amber-200 text-xs uppercase tracking-wider font-bold">📅 Data</span>
+          <span class="text-base sm:text-lg font-extrabold text-white mt-0.5">24/12/2026</span>
+        </div>
+        <div class="bg-white/15 backdrop-blur-sm border border-white/25 rounded-2xl p-3 flex flex-col items-center justify-center">
+          <span class="text-amber-200 text-xs uppercase tracking-wider font-bold">🎁 Valor Sugerido</span>
+          <span class="text-base sm:text-lg font-extrabold text-white mt-0.5">R$ 50,00</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Conteúdo Principal -->
+  <main class="flex-1 max-w-2xl w-full mx-auto px-4 py-6">
+    <!-- Guia Rápido para Idosos e Crianças -->
+    <section aria-label="Instruções" class="bg-emerald-900 text-white rounded-2xl p-4 sm:p-5 shadow-md mb-6 border-2 border-emerald-700">
+      <h2 class="text-base sm:text-lg font-extrabold text-amber-300 flex items-center gap-2 mb-2">
+        <span>✨</span> Como ver quem você tirou:
+      </h2>
+      <ol class="space-y-1.5 text-sm sm:text-base text-emerald-50 font-medium">
+        <li><strong class="text-white">1.</strong> Toque no botão com o <strong class="underline decoration-amber-300">seu nome</strong> abaixo.</li>
+        <li><strong class="text-white">2.</strong> Digite o seu <strong class="underline decoration-amber-300">código PIN de 4 números</strong>.</li>
+        <li><strong class="text-white">3.</strong> Veja seu amigo secreto e toque em <strong class="underline decoration-amber-300">Esconder</strong> ao terminar.</li>
+      </ol>
+    </section>
+
+    <!-- Barra de Busca Rápida (Opcional, útil em telas menores) -->
+    <div class="mb-4">
+      <label for="search-input" class="sr-only">Buscar participante</label>
+      <div class="relative">
+        <span class="absolute inset-y-0 left-0 pl-4 flex items-center text-gray-400 text-lg pointer-events-none">🔍</span>
+        <input
+          id="search-input"
+          type="text"
+          placeholder="Filtrar nome..."
+          autocomplete="off"
+          class="w-full pl-11 pr-4 py-3.5 bg-white border-2 border-stone-300 rounded-2xl text-base sm:text-lg font-medium text-gray-800 placeholder-gray-400 focus:outline-none focus:border-red-700 focus:ring-4 focus:ring-red-700/15 transition"
+        />
+      </div>
+    </div>
+
+    <!-- Lista / Grade de Participantes -->
+    <section aria-label="Lista de Participantes">
+      <div id="participants-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+        <!-- Botões injetados via JavaScript -->
+      </div>
+      <p id="empty-search" class="hidden text-center text-gray-600 font-semibold py-8 text-lg">
+        Nenhum nome encontrado com essa busca.
+      </p>
+    </section>
+  </main>
+
+  <!-- Rodapé com Acesso Discreto do Organizador -->
+  <footer class="max-w-2xl w-full mx-auto px-4 pt-4 pb-8 text-center text-sm text-stone-500">
+    <div class="border-t border-stone-200 pt-5 flex flex-col items-center gap-3">
+      <p class="font-medium text-stone-600">Feliz Natal para toda a família! 🎄✨</p>
+      <button
+        id="open-admin-btn"
+        type="button"
+        class="inline-flex items-center gap-1.5 text-xs font-semibold text-stone-500 hover:text-red-800 bg-stone-200/70 hover:bg-red-100 px-3.5 py-2 rounded-xl transition"
+      >
+        <span>🔐</span> Área do Organizador (Lista de PINs)
+      </button>
+    </div>
+  </footer>
+
+  <!-- ========================================================= -->
+  <!-- MODAL 1: DIGITAR PIN E REVELAR AMIGO SECRETO              -->
+  <!-- ========================================================= -->
+  <div
+    id="pin-modal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="modal-person-name"
+    class="fixed inset-0 z-50 hidden bg-black/75 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4 overflow-y-auto"
+  >
+    <div class="bg-white w-full max-w-md rounded-3xl shadow-2xl border-2 border-amber-400 overflow-hidden animate-pop-in my-auto">
+      <!-- Topo do Modal -->
+      <div class="bg-red-800 text-white px-5 py-4 flex items-center justify-between">
+        <div class="flex items-center gap-3">
+          <span id="modal-person-emoji" class="text-3xl bg-white/15 w-12 h-12 rounded-2xl flex items-center justify-center">🎄</span>
+          <div>
+            <p class="text-xs uppercase tracking-wider text-amber-200 font-bold">Participante</p>
+            <h3 id="modal-person-name" class="text-xl sm:text-2xl font-extrabold leading-tight">Nome</h3>
+          </div>
+        </div>
+        <button
+          id="close-pin-modal-btn"
+          type="button"
+          aria-label="Fechar janela"
+          class="w-11 h-11 rounded-2xl bg-white/15 hover:bg-white/25 text-white font-bold text-xl flex items-center justify-center transition"
+        >
+          ✕
+        </button>
+      </div>
+
+      <!-- ETAPA A: TECLADO DE PIN -->
+      <div id="pin-step" class="p-5 sm:p-6">
+        <p class="text-center text-gray-700 font-semibold text-base sm:text-lg mb-4">
+          Digite o PIN de 4 números de <strong id="pin-prompt-name" class="text-red-800">Nome</strong>:
+        </p>
+
+        <!-- Visor dos 4 Dígitos -->
+        <div id="pin-display-box" class="flex justify-center gap-3 mb-3">
+          <div class="pin-dot w-14 h-16 rounded-2xl border-2 border-stone-300 bg-stone-50 flex items-center justify-center text-2xl font-extrabold text-red-800"></div>
+          <div class="pin-dot w-14 h-16 rounded-2xl border-2 border-stone-300 bg-stone-50 flex items-center justify-center text-2xl font-extrabold text-red-800"></div>
+          <div class="pin-dot w-14 h-16 rounded-2xl border-2 border-stone-300 bg-stone-50 flex items-center justify-center text-2xl font-extrabold text-red-800"></div>
+          <div class="pin-dot w-14 h-16 rounded-2xl border-2 border-stone-300 bg-stone-50 flex items-center justify-center text-2xl font-extrabold text-red-800"></div>
+        </div>
+
+        <!-- Mensagem de Erro -->
+        <p id="pin-error-msg" class="text-center text-red-700 font-bold text-sm min-h-[22px] mb-3"></p>
+
+        <!-- Teclado Numérico Grande (Acessível para Idosos) -->
+        <div class="grid grid-cols-3 gap-2.5 max-w-xs mx-auto select-none">
+          <button type="button" data-digit="1" class="num-key h-14 sm:h-16 rounded-2xl bg-stone-100 hover:bg-stone-200 active:bg-red-100 border border-stone-300 text-2xl font-extrabold text-gray-800 shadow-sm transition">1</button>
+          <button type="button" data-digit="2" class="num-key h-14 sm:h-16 rounded-2xl bg-stone-100 hover:bg-stone-200 active:bg-red-100 border border-stone-300 text-2xl font-extrabold text-gray-800 shadow-sm transition">2</button>
+          <button type="button" data-digit="3" class="num-key h-14 sm:h-16 rounded-2xl bg-stone-100 hover:bg-stone-200 active:bg-red-100 border border-stone-300 text-2xl font-extrabold text-gray-800 shadow-sm transition">3</button>
+          <button type="button" data-digit="4" class="num-key h-14 sm:h-16 rounded-2xl bg-stone-100 hover:bg-stone-200 active:bg-red-100 border border-stone-300 text-2xl font-extrabold text-gray-800 shadow-sm transition">4</button>
+          <button type="button" data-digit="5" class="num-key h-14 sm:h-16 rounded-2xl bg-stone-100 hover:bg-stone-200 active:bg-red-100 border border-stone-300 text-2xl font-extrabold text-gray-800 shadow-sm transition">5</button>
+          <button type="button" data-digit="6" class="num-key h-14 sm:h-16 rounded-2xl bg-stone-100 hover:bg-stone-200 active:bg-red-100 border border-stone-300 text-2xl font-extrabold text-gray-800 shadow-sm transition">6</button>
+          <button type="button" data-digit="7" class="num-key h-14 sm:h-16 rounded-2xl bg-stone-100 hover:bg-stone-200 active:bg-red-100 border border-stone-300 text-2xl font-extrabold text-gray-800 shadow-sm transition">7</button>
+          <button type="button" data-digit="8" class="num-key h-14 sm:h-16 rounded-2xl bg-stone-100 hover:bg-stone-200 active:bg-red-100 border border-stone-300 text-2xl font-extrabold text-gray-800 shadow-sm transition">8</button>
+          <button type="button" data-digit="9" class="num-key h-14 sm:h-16 rounded-2xl bg-stone-100 hover:bg-stone-200 active:bg-red-100 border border-stone-300 text-2xl font-extrabold text-gray-800 shadow-sm transition">9</button>
+          <button type="button" id="pin-clear-btn" class="h-14 sm:h-16 rounded-2xl bg-amber-100 hover:bg-amber-200 border border-amber-300 text-sm font-extrabold text-amber-900 shadow-sm transition">Limpar</button>
+          <button type="button" data-digit="0" class="num-key h-14 sm:h-16 rounded-2xl bg-stone-100 hover:bg-stone-200 active:bg-red-100 border border-stone-300 text-2xl font-extrabold text-gray-800 shadow-sm transition">0</button>
+          <button type="button" id="pin-backspace-btn" aria-label="Apagar último número" class="h-14 sm:h-16 rounded-2xl bg-red-100 hover:bg-red-200 border border-red-300 text-xl font-extrabold text-red-900 shadow-sm transition">⌫</button>
+        </div>
+      </div>
+
+      <!-- ETAPA B: RESULTADO REVELADO -->
+      <div id="result-step" class="hidden p-5 sm:p-6 text-center animate-pop-in">
+        <div class="bg-amber-50 border-2 border-amber-300 rounded-2xl p-4 mb-4">
+          <p class="text-sm font-bold uppercase tracking-wider text-amber-800">
+            ⚠️ Atenção: não mostre para ninguém!
+          </p>
+        </div>
+
+        <p class="text-gray-600 font-semibold text-base sm:text-lg">
+          <span id="result-giver-name" class="font-bold text-gray-900">Você</span> tirou no amigo secreto:
+        </p>
+
+        <!-- Cartão Gigante do Amigo Sorteado -->
+        <div class="my-4 bg-gradient-to-br from-emerald-800 to-emerald-950 text-white rounded-3xl p-6 shadow-lg border-2 border-amber-400">
+          <div id="result-target-emoji" class="text-5xl sm:text-6xl mb-2">🎁</div>
+          <div id="result-target-name" class="font-festive text-3xl sm:text-4xl font-extrabold text-amber-300 tracking-wide">
+            Amigo Secreto
+          </div>
+          <div class="mt-3 pt-3 border-t border-emerald-700/80 text-xs sm:text-sm text-emerald-100 flex justify-center gap-4">
+            <span>📅 24/12/2026</span>
+            <span>•</span>
+            <span>🎁 R$ 50,00</span>
+          </div>
+        </div>
+
+        <!-- Botão de Salvar Lembrete Pessoal (Para quem está ajudando idosos/crianças) -->
+        <div class="mb-3">
+          <button
+            id="copy-reminder-btn"
+            type="button"
+            class="w-full py-3.5 px-4 rounded-2xl bg-amber-100 hover:bg-amber-200 border-2 border-amber-400 text-amber-950 font-bold text-sm sm:text-base flex items-center justify-center gap-2 transition"
+          >
+            <span>📋</span>
+            <span id="copy-reminder-text">Copiar lembrete para anotar</span>
+          </button>
+        </div>
+
+        <!-- Botão Principal para Esconder e Passar o Celular -->
+        <button
+          id="hide-and-close-btn"
+          type="button"
+          class="w-full py-4 px-5 rounded-2xl bg-red-700 hover:bg-red-800 active:bg-red-900 text-white font-extrabold text-lg sm:text-xl shadow-md flex items-center justify-center gap-2 transition"
+        >
+          <span>🙈</span>
+          <span>Esconder e Voltar</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- MODAL 2: ÁREA DO ORGANIZADOR (SENHA: 2026)                -->
+  <!-- ========================================================= -->
+  <div
+    id="admin-modal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="admin-modal-title"
+    class="fixed inset-0 z-50 hidden bg-black/75 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4 overflow-y-auto"
+  >
+    <div class="bg-white w-full max-w-lg rounded-3xl shadow-2xl border-2 border-stone-300 overflow-hidden animate-pop-in my-auto">
+      <div class="bg-stone-900 text-white px-5 py-4 flex items-center justify-between">
+        <h3 id="admin-modal-title" class="text-lg sm:text-xl font-extrabold flex items-center gap-2">
+          <span>🔐</span> Área do Organizador
+        </h3>
+        <button
+          id="close-admin-modal-btn"
+          type="button"
+          aria-label="Fechar área do organizador"
+          class="w-10 h-10 rounded-xl bg-white/10 hover:bg-white/20 text-white font-bold flex items-center justify-center transition"
+        >
+          ✕
+        </button>
+      </div>
+
+      <!-- Login do Organizador -->
+      <div id="admin-login-step" class="p-6">
+        <p class="text-gray-700 font-medium mb-3">
+          Digite a senha do organizador para acessar a lista de PINs para o WhatsApp (sem spoilers do sorteio):
+        </p>
+        <div class="flex gap-2">
+          <input
+            id="admin-pass-input"
+            type="password"
+            inputmode="numeric"
+            placeholder="Senha (2026)"
+            class="flex-1 px-4 py-3.5 border-2 border-stone-300 rounded-2xl text-lg font-bold focus:outline-none focus:border-red-700"
+          />
+          <button
+            id="admin-login-submit"
+            type="button"
+            class="px-6 py-3.5 bg-red-700 hover:bg-red-800 text-white font-extrabold rounded-2xl transition"
+          >
+            Entrar
+          </button>
+        </div>
+        <p id="admin-login-error" class="text-red-700 font-bold text-sm mt-2 min-h-[20px]"></p>
+      </div>
+
+      <!-- Conteúdo do Organizador (Sem Spoiler!) -->
+      <div id="admin-panel-step" class="hidden p-5 sm:p-6 space-y-4">
+        <div class="bg-emerald-50 border border-emerald-300 rounded-2xl p-3.5 text-sm text-emerald-950">
+          <strong>🛡️ Modo Sem Spoiler Ativo:</strong> Aqui aparecem apenas os códigos PIN de acesso de cada pessoa. Quem tirou quem permanece 100% secreto até para você!
+        </div>
+
+        <div>
+          <div class="flex items-center justify-between mb-2">
+            <label for="whatsapp-message-box" class="font-bold text-gray-800 text-sm">
+              Mensagem pronta para o grupo do WhatsApp:
+            </label>
+            <button
+              id="copy-whatsapp-btn"
+              type="button"
+              class="px-3.5 py-2 bg-emerald-700 hover:bg-emerald-800 text-white text-xs sm:text-sm font-extrabold rounded-xl shadow-sm transition flex items-center gap-1.5"
+            >
+              <span>📲</span>
+              <span id="copy-whatsapp-text">Copiar Mensagem</span>
+            </button>
+          </div>
+          <textarea
+            id="whatsapp-message-box"
+            rows="11"
+            readonly
+            class="w-full p-3.5 bg-stone-50 border-2 border-stone-300 rounded-2xl text-xs sm:text-sm font-mono text-gray-800 focus:outline-none"
+          ></textarea>
+        </div>
+
+        <div class="border-t border-stone-200 pt-4 flex flex-col sm:flex-row gap-2.5 justify-between items-center">
+          <button
+            id="reroll-draw-btn"
+            type="button"
+            class="w-full sm:w-auto px-4 py-3 bg-amber-100 hover:bg-amber-200 border border-amber-400 text-amber-950 font-bold text-xs sm:text-sm rounded-xl transition"
+          >
+            🔄 Gerar Novo Sorteio (Novo Link)
+          </button>
+          <button
+            id="admin-done-btn"
+            type="button"
+            class="w-full sm:w-auto px-5 py-3 bg-stone-800 hover:bg-stone-900 text-white font-bold text-sm rounded-xl transition"
+          >
+            Fechar
+          </button>
+        </div>
+        <p id="reroll-status" class="text-xs text-emerald-800 font-semibold text-center"></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- LÓGICA DO APLICATIVO E DO SORTEIO COM RESTRIÇÕES          -->
+  <!-- ========================================================= -->
+  <script>
+    (function () {
+      "use strict";
+
+      // 1. LISTA OFICIAL DOS 16 PARTICIPANTES (Símbolos únicos + PINs de 4 dígitos)
+      const PARTICIPANTS = [
+        { id: 0,  name: "Jaqueline", emoji: "🎄", pin: "4821" },
+        { id: 1,  name: "Dabanda",   emoji: "🎅", pin: "7394" },
+        { id: 2,  name: "Rosiane",   emoji: "🤶", pin: "1956" },
+        { id: 3,  name: "Niltinho",  emoji: "🦌", pin: "6208" },
+        { id: 4,  name: "Joaquim",   emoji: "⛄", pin: "8413" },
+        { id: 5,  name: "Vitória",   emoji: "⭐", pin: "3075" },
+        { id: 6,  name: "Ravi",      emoji: "🧸", pin: "9542" },
+        { id: 7,  name: "Maria",     emoji: "🎀", pin: "2689" },
+        { id: 8,  name: "André",     emoji: "🔔", pin: "5137" },
+        { id: 9,  name: "Aelson",    emoji: "🕯️", pin: "6804" },
+        { id: 10, name: "Armando",   emoji: "🎁", pin: "3918" },
+        { id: 11, name: "Rose",      emoji: "❄️", pin: "7462" },
+        { id: 12, name: "Joana",     emoji: "🧦", pin: "8250" },
+        { id: 13, name: "Guilherme", emoji: "🍪", pin: "1493" },
+        { id: 14, name: "Beto",      emoji: "🛷", pin: "5726" },
+        { id: 15, name: "Deise",     emoji: "🌟", pin: "9031" }
+      ];
+
+      // Índices de referência para regras:
+      // Jaqueline = 0, Rosiane = 2, Vitória = 5, Armando = 10, Rose = 11, Deise = 15
+
+      /**
+       * Valida se uma permutação (array onde result[giverId] = receiverId)
+       * atende 100% às regras da família:
+       * 1. Ninguém tira a si mesmo.
+       * 2. Todos dão e recebem exatamente 1 presente (bijeção).
+       * 3. Deise (15) e Rosiane (2) NÃO se tiram de jeito nenhum.
+       * 4. Jaqueline (0) tira Rose (11).
+       * 5. Armando (10) só pode tirar: Deise (15), Vitória (5) ou Rosiane (2).
+       */
+      function isValidDraw(mapping) {
+        if (!Array.isArray(mapping) || mapping.length !== PARTICIPANTS.length) return false;
+        const seen = new Set();
+
+        for (let giver = 0; giver < mapping.length; giver++) {
+          const receiver = mapping[giver];
+          if (typeof receiver !== "number" || receiver < 0 || receiver >= mapping.length) return false;
+          if (giver === receiver) return false; // Ninguém tira a si mesmo
+          if (seen.has(receiver)) return false; // Ninguém é tirado duas vezes
+          seen.add(receiver);
+        }
+
+        // Regra: Deise (15) e Rosiane (2) não se tiram
+        if (mapping[15] === 2 || mapping[2] === 15) return false;
+
+        // Regra: Jaqueline (0) tira Rose (11)
+        if (mapping[0] !== 11) return false;
+
+        // Regra: Armando (10) só pode tirar Deise (15), Vitória (5) ou Rosiane (2)
+        const armandoAllowed = [15, 5, 2];
+        if (!armandoAllowed.includes(mapping[10])) return false;
+
+        return seen.size === PARTICIPANTS.length;
+      }
+
+      // Gerador pseudoaleatório determinístico (Mulberry32) para que a mesma semente
+      // sempre gere exatamente o mesmo sorteio em qualquer celular!
+      function createRng(seed) {
+        let a = seed >>> 0;
+        return function () {
+          a |= 0;
+          a = (a + 0x6D2B79F5) | 0;
+          let t = Math.imul(a ^ (a >>> 15), 1 | a);
+          t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+          return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+        };
+      }
+
+      /**
+       * Gera uma permutação válida a partir de uma semente numérica,
+       * respeitando todas as restrições definidas.
+       */
+      function generateDrawFromSeed(seed) {
+        const rng = createRng(seed);
+        const n = PARTICIPANTS.length;
+
+        // Tenta gerar via backtracking aleatorizado para garantir convergência imediata
+        for (let attempt = 0; attempt < 500; attempt++) {
+          const mapping = new Array(n).fill(-1);
+          const used = new Array(n).fill(false);
+
+          // Fixa regra obrigatória: Jaqueline (0) -> Rose (11)
+          mapping[0] = 11;
+          used[11] = true;
+
+          // Escolhe alvo válido para Armando (10): [15 (Deise), 5 (Vitória), 2 (Rosiane)]
+          const armandoCandidates = [15, 5, 2].filter((id) => !used[id]);
+          const armandoPick = armandoCandidates[Math.floor(rng() * armandoCandidates.length)];
+          mapping[10] = armandoPick;
+          used[armandoPick] = true;
+
+          // Ordem restante de quem vai tirar
+          const remainingGivers = [];
+          for (let i = 0; i < n; i++) {
+            if (mapping[i] === -1) remainingGivers.push(i);
+          }
+
+          // Embaralha ordem dos givers
+          for (let i = remainingGivers.length - 1; i > 0; i--) {
+            const j = Math.floor(rng() * (i + 1));
+            [remainingGivers[i], remainingGivers[j]] = [remainingGivers[j], remainingGivers[i]];
+          }
+
+          function backtrack(idx) {
+            if (idx === remainingGivers.length) return true;
+            const giver = remainingGivers[idx];
+
+            // Lista candidatos disponíveis
+            const candidates = [];
+            for (let r = 0; r < n; r++) {
+              if (used[r]) continue;
+              if (r === giver) continue;
+              if (giver === 15 && r === 2) continue; // Deise não tira Rosiane
+              if (giver === 2 && r === 15) continue; // Rosiane não tira Deise
+              candidates.push(r);
+            }
+
+            // Embaralha candidatos
+            for (let i = candidates.length - 1; i > 0; i--) {
+              const j = Math.floor(rng() * (i + 1));
+              [candidates[i], candidates[j]] = [candidates[j], candidates[i]];
+            }
+
+            for (const candidate of candidates) {
+              mapping[giver] = candidate;
+              used[candidate] = true;
+              if (backtrack(idx + 1)) return true;
+              used[candidate] = false;
+              mapping[giver] = -1;
+            }
+            return false;
+          }
+
+          if (backtrack(0) && isValidDraw(mapping)) {
+            return mapping;
+          }
+        }
+
+        // Fallback determinístico pré-validado (ciclo único 100% válido)
+        // 0(Jaq)->11(Rose)->1(Dab)->3(Nil)->4(Joa)->6(Rav)->7(Mar)->8(And)->9(Ael)->12(Joa)->13(Gui)->14(Bet)->2(Ros)->5(Vit)->10(Arm)->15(Dei)->0(Jaq)
+        return [11, 3, 5, 4, 6, 10, 7, 8, 9, 12, 15, 1, 13, 14, 2, 0];
+      }
+
+      // Lê a semente da URL (?s=...) ou usa a semente padrão oficial do Natal 2026
+      const DEFAULT_SEED = 20261224;
+      function getActiveSeed() {
+        try {
+          const params = new URLSearchParams(window.location.search);
+          const s = parseInt(params.get("s"), 10);
+          if (!isNaN(s) && s > 0) return s;
+        } catch (e) {
+          // Ignora erro de URL se houver
+        }
+        return DEFAULT_SEED;
+      }
+
+      let currentSeed = getActiveSeed();
+      let currentDraw = generateDrawFromSeed(currentSeed);
+
+      // =========================================================
+      // REFERÊNCIAS DE ELEMENTOS DO DOM
+      // =========================================================
+      const gridEl = document.getElementById("participants-grid");
+      const searchInput = document.getElementById("search-input");
+      const emptySearchEl = document.getElementById("empty-search");
+
+      const pinModal = document.getElementById("pin-modal");
+      const modalPersonEmoji = document.getElementById("modal-person-emoji");
+      const modalPersonName = document.getElementById("modal-person-name");
+      const pinPromptName = document.getElementById("pin-prompt-name");
+      const pinStep = document.getElementById("pin-step");
+      const resultStep = document.getElementById("result-step");
+      const pinDots = document.querySelectorAll(".pin-dot");
+      const pinDisplayBox = document.getElementById("pin-display-box");
+      const pinErrorMsg = document.getElementById("pin-error-msg");
+
+      const resultGiverName = document.getElementById("result-giver-name");
+      const resultTargetEmoji = document.getElementById("result-target-emoji");
+      const resultTargetName = document.getElementById("result-target-name");
+      const copyReminderBtn = document.getElementById("copy-reminder-btn");
+      const copyReminderText = document.getElementById("copy-reminder-text");
+
+      const adminModal = document.getElementById("admin-modal");
+      const adminLoginStep = document.getElementById("admin-login-step");
+      const adminPanelStep = document.getElementById("admin-panel-step");
+      const adminPassInput = document.getElementById("admin-pass-input");
+      const adminLoginError = document.getElementById("admin-login-error");
+      const whatsappMessageBox = document.getElementById("whatsapp-message-box");
+      const copyWhatsappBtn = document.getElementById("copy-whatsapp-btn");
+      const copyWhatsappText = document.getElementById("copy-whatsapp-text");
+      const rerollStatus = document.getElementById("reroll-status");
+
+      let selectedParticipant = null;
+      let enteredPin = "";
+
+      // =========================================================
+      // RENDERIZAÇÃO DOS BOTÕES DOS PARTICIPANTES
+      // =========================================================
+      function renderParticipants(filterText = "") {
+        const normalizedFilter = filterText
+          .trim()
+          .toLowerCase()
+          .normalize("NFD")
+          .replace(/[\u0300-\u036f]/g, "");
+
+        gridEl.innerHTML = "";
+        let count = 0;
+
+        PARTICIPANTS.forEach((person) => {
+          const normalizedName = person.name
+            .toLowerCase()
+            .normalize("NFD")
+            .replace(/[\u0300-\u036f]/g, "");
+
+          if (normalizedFilter && !normalizedName.includes(normalizedFilter)) {
+            return;
+          }
+
+          count++;
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className =
+            "group w-full min-h-[68px] bg-white hover:bg-red-50 active:bg-red-100 border-2 border-stone-200 hover:border-red-700 rounded-2xl px-4 py-3.5 shadow-sm hover:shadow-md flex items-center justify-between transition text-left";
+          btn.innerHTML = `
+            <span class="flex items-center gap-3.5">
+              <span class="text-3xl sm:text-4xl bg-red-50 group-hover:bg-white w-12 h-12 rounded-xl flex items-center justify-center border border-red-100 shrink-0">
+                ${person.emoji}
+              </span>
+              <span class="text-lg sm:text-xl font-extrabold text-gray-900 group-hover:text-red-900">
+                ${person.name}
+              </span>
+            </span>
+            <span class="text-xs sm:text-sm font-bold text-red-800 bg-red-100/80 group-hover:bg-red-700 group-hover:text-white px-3 py-1.5 rounded-xl transition shrink-0">
+              Abrir ›
+            </span>
+          `;
+          btn.addEventListener("click", () => openPinModal(person));
+          gridEl.appendChild(btn);
+        });
+
+        emptySearchEl.classList.toggle("hidden", count > 0);
+      }
+
+      searchInput.addEventListener("input", (e) => {
+        renderParticipants(e.target.value);
+      });
+
+      // =========================================================
+      // CONTROLE DO MODAL DE PIN E REVELAÇÃO
+      // =========================================================
+      function openPinModal(person) {
+        selectedParticipant = person;
+        enteredPin = "";
+        pinErrorMsg.textContent = "";
+
+        modalPersonEmoji.textContent = person.emoji;
+        modalPersonName.textContent = person.name;
+        pinPromptName.textContent = person.name;
+
+        pinStep.classList.remove("hidden");
+        resultStep.classList.add("hidden");
+        updatePinDisplay();
+
+        pinModal.classList.remove("hidden");
+      }
+
+      function closePinModal() {
+        pinModal.classList.add("hidden");
+        selectedParticipant = null;
+        enteredPin = "";
+        pinStep.classList.remove("hidden");
+        resultStep.classList.add("hidden");
+      }
+
+      function updatePinDisplay() {
+        pinDots.forEach((dot, idx) => {
+          if (idx < enteredPin.length) {
+            dot.textContent = "•";
+            dot.classList.add("border-red-700", "bg-red-50");
+            dot.classList.remove("border-stone-300", "bg-stone-50");
+          } else {
+            dot.textContent = "";
+            dot.classList.remove("border-red-700", "bg-red-50");
+            dot.classList.add("border-stone-300", "bg-stone-50");
+          }
+        });
+      }
+
+      function handleDigitInput(digit) {
+        if (!selectedParticipant || !resultStep.classList.contains("hidden")) return;
+        if (enteredPin.length >= 4) return;
+
+        pinErrorMsg.textContent = "";
+        enteredPin += digit;
+        updatePinDisplay();
+
+        if (enteredPin.length === 4) {
+          setTimeout(verifyPin, 140);
+        }
+      }
+
+      function verifyPin() {
+        if (!selectedParticipant) return;
+
+        if (enteredPin === selectedParticipant.pin) {
+          const receiverId = currentDraw[selectedParticipant.id];
+          const receiver = PARTICIPANTS[receiverId];
+
+          resultGiverName.textContent = selectedParticipant.name;
+          resultTargetEmoji.textContent = receiver.emoji;
+          resultTargetName.textContent = receiver.name;
+          copyReminderText.textContent = "Copiar lembrete para anotar";
+
+          pinStep.classList.add("hidden");
+          resultStep.classList.remove("hidden");
+        } else {
+          pinErrorMsg.textContent = "PIN incorreto! Confira o número e tente novamente.";
+          pinDisplayBox.classList.remove("animate-shake");
+          void pinDisplayBox.offsetWidth; // Reinicia animação
+          pinDisplayBox.classList.add("animate-shake");
+          enteredPin = "";
+          updatePinDisplay();
+        }
+      }
+
+      document.querySelectorAll(".num-key").forEach((btn) => {
+        btn.addEventListener("click", () => handleDigitInput(btn.dataset.digit));
+      });
+
+      document.getElementById("pin-clear-btn").addEventListener("click", () => {
+        enteredPin = "";
+        pinErrorMsg.textContent = "";
+        updatePinDisplay();
+      });
+
+      document.getElementById("pin-backspace-btn").addEventListener("click", () => {
+        enteredPin = enteredPin.slice(0, -1);
+        pinErrorMsg.textContent = "";
+        updatePinDisplay();
+      });
+
+      document.getElementById("close-pin-modal-btn").addEventListener("click", closePinModal);
+      document.getElementById("hide-and-close-btn").addEventListener("click", closePinModal);
+
+      // Suporte a teclado físico/celular quando o modal estiver aberto
+      document.addEventListener("keydown", (e) => {
+        if (pinModal.classList.contains("hidden")) return;
+        if (e.key >= "0" && e.key <= "9") {
+          handleDigitInput(e.key);
+        } else if (e.key === "Backspace") {
+          enteredPin = enteredPin.slice(0, -1);
+          updatePinDisplay();
+        } else if (e.key === "Escape") {
+          closePinModal();
+        }
+      });
+
+      // Copiar lembrete pessoal (usando execCommand para compatibilidade total)
+      function copyTextSafe(text, onSuccess) {
+        const textarea = document.createElement("textarea");
+        textarea.value = text;
+        textarea.style.position = "fixed";
+        textarea.style.opacity = "0";
+        document.body.appendChild(textarea);
+        textarea.focus();
+        textarea.select();
+        try {
+          document.execCommand("copy");
+          if (onSuccess) onSuccess();
+        } catch (err) {
+          // Fallback silencioso
+        }
+        document.body.removeChild(textarea);
+      }
+
+      copyReminderBtn.addEventListener("click", () => {
+        if (!selectedParticipant) return;
+        const receiver = PARTICIPANTS[currentDraw[selectedParticipant.id]];
+        const msg = `🎄 Natal dos André 2026 (24/12/2026)\nAmigo Secreto de ${selectedParticipant.name}: ${receiver.emoji} ${receiver.name}\nValor sugerido: R$ 50,00`;
+        copyTextSafe(msg, () => {
+          copyReminderText.textContent = "✅ Lembrete copiado!";
+        });
+      });
+
+      // =========================================================
+      // ÁREA DO ORGANIZADOR (SEM SPOILERS)
+      // =========================================================
+      function buildWhatsAppMessage() {
+        const appUrl = window.location.href;
+        const lines = [
+          "🎄 *NATAL DOS ANDRÉ 2026* 🎄",
+          "📅 *Data:* 24/12/2026",
+          "🎁 *Valor sugerido:* R$ 50,00",
+          "",
+          "Olá família! Para descobrir quem você tirou (ou ajudar os idosos e as crianças), acesse o link abaixo, toque no nome e digite o *PIN de 4 números* correspondente:",
+          "",
+          `🔗 *Link do Aplicativo:* ${appUrl}`,
+          "",
+          "🔑 *PINs de Acesso:*",
+          ...PARTICIPANTS.map((p) => `${p.emoji} *${p.name}:* ${p.pin}`),
+          "",
+          "⚠️ _Lembre-se de tocar em 'Esconder e Voltar' depois de ver o nome!_"
+        ];
+        return lines.join("\n");
+      }
+
+      document.getElementById("open-admin-btn").addEventListener("click", () => {
+        adminPassInput.value = "";
+        adminLoginError.textContent = "";
+        rerollStatus.textContent = "";
+        adminLoginStep.classList.remove("hidden");
+        adminPanelStep.classList.add("hidden");
+        adminModal.classList.remove("hidden");
+        setTimeout(() => adminPassInput.focus(), 100);
+      });
+
+      function closeAdminModal() {
+        adminModal.classList.add("hidden");
+      }
+
+      document.getElementById("close-admin-modal-btn").addEventListener("click", closeAdminModal);
+      document.getElementById("admin-done-btn").addEventListener("click", closeAdminModal);
+
+      function handleAdminLogin() {
+        if (adminPassInput.value.trim() === "2026") {
+          adminLoginError.textContent = "";
+          whatsappMessageBox.value = buildWhatsAppMessage();
+          copyWhatsappText.textContent = "Copiar Mensagem";
+          adminLoginStep.classList.add("hidden");
+          adminPanelStep.classList.remove("hidden");
+        } else {
+          adminLoginError.textContent = "Senha incorreta. (Dica: ano do evento)";
+        }
+      }
+
+      document.getElementById("admin-login-submit").addEventListener("click", handleAdminLogin);
+      adminPassInput.addEventListener("keydown", (e) => {
+        if (e.key === "Enter") handleAdminLogin();
+      });
+
+      copyWhatsappBtn.addEventListener("click", () => {
+        copyTextSafe(whatsappMessageBox.value, () => {
+          copyWhatsappText.textContent = "✅ Copiado!";
+        });
+      });
+
+      document.getElementById("reroll-draw-btn").addEventListener("click", () => {
+        const newSeed = Math.floor(100000 + Math.random() * 899999);
+        currentSeed = newSeed;
+        currentDraw = generateDrawFromSeed(currentSeed);
+
+        try {
+          const url = new URL(window.location.href);
+          url.searchParams.set("s", String(newSeed));
+          window.history.replaceState({}, "", url.toString());
+        } catch (e) {
+          // Ignora se ambiente restrito impedir replaceState
+        }
+
+        whatsappMessageBox.value = buildWhatsAppMessage();
+        rerollStatus.textContent = "✅ Novo sorteio gerado mantendo todas as regras! Copie a mensagem atualizada acima.";
+      });
+
+      // Inicializa a interface
+      renderParticipants();
+    })();
+  </script>
+</body>
+</html>
